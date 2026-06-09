@@ -1,0 +1,1976 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WEBLIO — Building Digital Experiences That Convert</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              bg: "#000000",
+              card: "#0D0D0D",
+              border: "#1F1F1F",
+              primary: "#F7F7F7",
+              muted: "#737373",
+              brand: "#0049FB",
+              white: "#FFFFFF",
+            },
+            fontFamily: {
+              heading: ['"Cormorant Garamond"', "serif"],
+              body: ['"DM Sans"', "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        font-weight: 300;
+        background: #000000;
+        color: #f7f7f7;
+        overflow-x: hidden;
+      }
+
+      /* Grain overlay */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        pointer-events: none;
+        opacity: 0.03;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        background-repeat: repeat;
+        background-size: 256px 256px;
+      }
+
+      /* Animated blue glow */
+      .bg-glow {
+        position: fixed;
+        top: -200px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(
+          circle,
+          rgba(0, 73, 251, 0.12) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+        z-index: 0;
+        animation: glowPulse 8s ease-in-out infinite;
+      }
+
+      @keyframes glowPulse {
+        0%,
+        100% {
+          opacity: 0.6;
+          transform: translateX(-50%) scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: translateX(-50%) scale(1.15);
+        }
+      }
+
+      /* Floating circles */
+      .float-circle {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        pointer-events: none;
+        animation: floatMove 12s ease-in-out infinite;
+      }
+
+      .float-circle-1 {
+        width: 400px;
+        height: 400px;
+        background: rgba(0, 73, 251, 0.08);
+        top: 10%;
+        left: -5%;
+        animation-delay: 0s;
+      }
+      .float-circle-2 {
+        width: 300px;
+        height: 300px;
+        background: rgba(0, 73, 251, 0.06);
+        top: 50%;
+        right: -5%;
+        animation-delay: -4s;
+      }
+      .float-circle-3 {
+        width: 250px;
+        height: 250px;
+        background: rgba(0, 73, 251, 0.05);
+        bottom: 5%;
+        left: 30%;
+        animation-delay: -8s;
+      }
+
+      @keyframes floatMove {
+        0%,
+        100% {
+          transform: translateY(0px) translateX(0px);
+        }
+        33% {
+          transform: translateY(-30px) translateX(15px);
+        }
+        66% {
+          transform: translateY(20px) translateX(-10px);
+        }
+      }
+
+      /* Glass card */
+      .glass-card {
+        background: rgba(13, 13, 13, 0.6);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid #1f1f1f;
+        border-radius: 16px;
+        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .glass-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(0, 73, 251, 0.4);
+        box-shadow:
+          0 0 30px rgba(0, 73, 251, 0.08),
+          0 20px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Button styles */
+      .btn-primary {
+        background: #0049fb;
+        color: #ffffff;
+        padding: 14px 32px;
+        border-radius: 12px;
+        font-weight: 500;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        border: 1px solid #0049fb;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .btn-primary:hover {
+        background: #0039d1;
+        box-shadow: 0 0 25px rgba(0, 73, 251, 0.35);
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: #f7f7f7;
+        padding: 14px 32px;
+        border-radius: 12px;
+        font-weight: 500;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        border: 1px solid #1f1f1f;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .btn-secondary:hover {
+        border-color: #737373;
+        background: rgba(255, 255, 255, 0.03);
+        transform: translateY(-2px);
+      }
+
+      /* Navbar blur */
+      .nav-blur {
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        background: rgba(0, 0, 0, 0.7);
+        border-bottom: 1px solid rgba(31, 31, 31, 0.5);
+      }
+
+      /* Section padding */
+      .section-pad {
+        padding: 120px 24px;
+      }
+
+      /* Pricing highlight */
+      .pricing-highlight {
+        border-color: rgba(0, 73, 251, 0.5) !important;
+        position: relative;
+      }
+      .pricing-highlight::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: 17px;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 73, 251, 0.2),
+          transparent 60%
+        );
+        z-index: -1;
+      }
+
+      /* Portfolio card image zoom */
+      .portfolio-img-wrap {
+        overflow: hidden;
+        border-radius: 12px;
+      }
+      .portfolio-img-wrap img {
+        transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .portfolio-card:hover .portfolio-img-wrap img {
+        transform: scale(1.06);
+      }
+      .portfolio-arrow {
+        opacity: 0;
+        transform: translateX(-8px);
+        transition: all 0.4s ease;
+      }
+      .portfolio-card:hover .portfolio-arrow {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #000;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1f1f1f;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #737373;
+      }
+
+      /* Mobile menu */
+      .mobile-menu {
+        transform: translateX(100%);
+        transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .mobile-menu.open {
+        transform: translateX(0);
+      }
+
+      /* Hamburger */
+      .hamburger span {
+        display: block;
+        width: 22px;
+        height: 1.5px;
+        background: #f7f7f7;
+        margin: 5px 0;
+        transition: all 0.3s ease;
+      }
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+      }
+
+      /* Contact glow */
+      .contact-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(
+          circle,
+          rgba(0, 73, 251, 0.15) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      /* Mouse Glow */
+
+      #mouseGlow {
+        position: fixed;
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(
+          circle,
+          rgba(0, 73, 251, 0.12) 0%,
+          transparent 70%
+        );
+        transform: translate(-50%, -50%);
+        z-index: 0;
+      }
+
+      /* Gradient text */
+
+      .hero-gradient {
+        background: linear-gradient(90deg, #ffffff, #0049fb, #ffffff);
+
+        background-size: 200% auto;
+
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+
+        animation: shine 6s linear infinite;
+      }
+
+      @keyframes shine {
+        to {
+          background-position: 200% center;
+        }
+      }
+
+      /* Dashboard */
+
+      .hero-dashboard {
+        position: relative;
+
+        width: min(100%, 500px);
+        aspect-ratio: 1;
+
+        margin-inline: auto;
+      }
+      .floating-card {
+        animation: floatCard 6s ease-in-out infinite;
+      }
+
+      @keyframes floatCard {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+
+      /* Fake Chart */
+
+      .hero-chart {
+        height: 180px;
+        display: flex;
+        align-items: flex-end;
+      }
+
+      .hero-chart div {
+        width: 100%;
+        height: 100%;
+
+        background: linear-gradient(
+          180deg,
+          rgba(0, 73, 251, 0.6),
+          rgba(0, 73, 251, 0.05)
+        );
+
+        clip-path: polygon(
+          0 90%,
+          10% 80%,
+          20% 82%,
+          35% 50%,
+          50% 60%,
+          70% 25%,
+          85% 35%,
+          100% 5%,
+          100% 100%,
+          0 100%
+        );
+      }
+
+      /* Floating Stats */
+
+      .hero-stat {
+        position: absolute;
+        padding: 18px 24px;
+        backdrop-filter: blur(20px);
+      }
+
+      .hero-stat h4 {
+        font-size: 2rem;
+        color: white;
+      }
+
+      .hero-stat p {
+        color: #737373;
+        font-size: 0.8rem;
+      }
+
+      .stat-one {
+        top: 50px;
+        right: -40px;
+        animation: float1 7s ease-in-out infinite;
+      }
+
+      .stat-two {
+        bottom: 60px;
+        left: -40px;
+        animation: float2 8s ease-in-out infinite;
+      }
+
+      @keyframes float1 {
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+
+      @keyframes float2 {
+        50% {
+          transform: translateY(12px);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .stat-one {
+          right: 0;
+          top: 0;
+        }
+
+        .stat-two {
+          left: 0;
+          bottom: 0;
+        }
+
+        .hero-stat {
+          transform: scale(0.85);
+        }
+      }
+
+      .process-step {
+        position: relative;
+        padding-left: 20px;
+      }
+
+      .process-step::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+
+        width: 2px;
+        height: 100%;
+
+        background: linear-gradient(to bottom, #0049fb, transparent);
+      }
+
+      .process-step span {
+        font-size: 3rem;
+        font-family: "Cormorant Garamond";
+        font-style: italic;
+        color: #0049fb;
+        display: block;
+        margin-bottom: 20px;
+      }
+
+      .process-step h3 {
+        font-size: 1.4rem;
+        margin-bottom: 12px;
+      }
+
+      .process-step p {
+        color: #737373;
+        line-height: 1.8;
+      }
+
+      .portfolio-card {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .portfolio-overlay {
+        position: absolute;
+        inset: 0;
+
+        background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.85));
+
+        display: flex;
+        align-items: flex-end;
+        gap: 30px;
+
+        padding: 30px;
+
+        opacity: 0;
+
+        transition: 0.4s;
+      }
+
+      .portfolio-card:hover .portfolio-overlay {
+        opacity: 1;
+      }
+
+      .testimonial-track {
+        display: flex;
+        gap: 24px;
+        width: max-content;
+        animation: marquee 25s linear infinite;
+      }
+
+      .testimonial-track:hover {
+        animation-play-state: paused;
+      }
+
+      .testimonial-wrapper {
+        max-width: 850px;
+        margin: auto;
+        text-align: center;
+      }
+
+      .testimonial-quote {
+        font-size: clamp(1.4rem, 3vw, 2.5rem);
+
+        line-height: 1.5;
+
+        font-family: "Cormorant Garamond";
+
+        font-style: italic;
+
+        margin: 40px 0;
+      }
+
+      .stars {
+        color: #0049fb;
+
+        letter-spacing: 8px;
+
+        font-size: 1.2rem;
+      }
+
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      .testimonial-card {
+        width: 340px;
+        padding: 32px;
+        background: #0d0d0d;
+        border: 1px solid #1f1f1f;
+        border-radius: 18px;
+      }
+
+      .footer-wordmark {
+        position: absolute;
+
+        left: 50%;
+        top: 40%;
+
+        transform: translate(-50%, -50%);
+
+        font-size: 14vw;
+
+        font-family: "Cormorant Garamond";
+
+        font-style: italic;
+
+        opacity: 0.03;
+
+        pointer-events: none;
+
+        white-space: nowrap;
+      }
+
+      .contact-watermark {
+        position: absolute;
+
+        top: 50%;
+        left: 50%;
+
+        transform: translate(-50%, -50%);
+
+        font-size: 18vw;
+
+        opacity: 0.03;
+
+        pointer-events: none;
+
+        font-family: "Cormorant Garamond";
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      @media (min-width: 1024px) {
+        .contact-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 6rem;
+        }
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        padding: 14px 22px;
+
+        font-size: 0.95rem;
+      }
+
+      @media (min-width: 768px) {
+        .btn-primary,
+        .btn-secondary {
+          padding: 16px 32px;
+
+          font-size: 1rem;
+        }
+      }
+
+      .section-pad {
+        padding: 80px 24px;
+      }
+
+      @media (min-width: 768px) {
+        .section-pad {
+          padding: 120px 48px;
+        }
+      }
+
+      /* Responsive utilities */
+      @media (max-width: 640px) {
+        .process-step {
+          padding-left: 16px;
+        }
+
+        .process-step span {
+          font-size: 2rem;
+          margin-bottom: 12px;
+        }
+
+        .process-step h3 {
+          font-size: 1.1rem;
+          margin-bottom: 8px;
+        }
+
+        .process-step p {
+          font-size: 0.85rem;
+          line-height: 1.6;
+        }
+
+        .glass-card:hover {
+          transform: none;
+        }
+
+        .portfolio-overlay {
+          opacity: 1;
+          padding: 16px;
+          gap: 12px;
+        }
+
+        .portfolio-overlay h4 {
+          font-size: 1rem;
+        }
+
+        .portfolio-overlay p {
+          font-size: 0.7rem;
+        }
+
+        .testimonial-card {
+          width: 280px;
+          padding: 24px;
+        }
+
+        .hero-stat {
+          padding: 12px 16px;
+        }
+
+        .hero-stat h4 {
+          font-size: 1.4rem;
+        }
+
+        .hero-stat p {
+          font-size: 0.7rem;
+        }
+
+        .footer-wordmark {
+          font-size: 18vw;
+        }
+
+        .contact-watermark {
+          font-size: 20vw;
+        }
+
+        .testimonial-quote {
+          font-size: 1.2rem;
+          margin: 24px 0;
+        }
+
+        .stars {
+          letter-spacing: 4px;
+          font-size: 1rem;
+        }
+      }
+
+      /* Prevent horizontal overflow on all screens */
+      section, footer {
+        overflow-x: clip;
+      }
+
+      /* Better select styling for dark mode */
+      select option {
+        background: #0d0d0d;
+        color: #f7f7f7;
+      }
+
+      /* Focus visible for accessibility */
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      select:focus-visible {
+        outline: 2px solid rgba(0, 73, 251, 0.5);
+        outline-offset: 2px;
+      }
+
+      /* Responsive text for hero on very small screens */
+      @media (max-width: 380px) {
+        .hero-gradient {
+          font-size: 0.9em;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+          padding: 12px 18px;
+          font-size: 0.85rem;
+        }
+      }
+
+      /* Make nav max-w consistent */
+      .nav-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      @media (min-width: 768px) {
+        .nav-container {
+          padding: 0 48px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Background glow -->
+    <div class="bg-glow"></div>
+
+    <!-- Floating circles -->
+    <div class="float-circle float-circle-1"></div>
+    <div class="float-circle float-circle-2"></div>
+    <div class="float-circle float-circle-3"></div>
+
+    <!-- NAVIGATION -->
+    <nav
+      id="navbar"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-between"
+      >
+        <a
+          href="#"
+          class="font-heading text-2xl italic font-light tracking-wide text-white"
+          >WEBLIO</a
+        >
+
+        <!-- Desktop links -->
+        <div class="hidden md:flex items-center gap-8">
+          <a
+            href="#services"
+            class="text-sm text-muted hover:text-primary transition-colors duration-300"
+            >Services</a
+          >
+          <a
+            href="#work"
+            class="text-sm text-muted hover:text-primary transition-colors duration-300"
+            >Work</a
+          >
+          <a
+            href="#pricing"
+            class="text-sm text-muted hover:text-primary transition-colors duration-300"
+            >Pricing</a
+          >
+          <a
+            href="#about"
+            class="text-sm text-muted hover:text-primary transition-colors duration-300"
+            >About</a
+          >
+          <a
+            href="#contact"
+            class="text-sm text-muted hover:text-primary transition-colors duration-300"
+            >Contact</a
+          >
+        </div>
+
+        <div class="hidden md:block">
+          <a
+            href="#contact"
+            class="btn-primary text-sm"
+            style="padding: 10px 24px"
+            >Get a Quote</a
+          >
+        </div>
+
+        <!-- Hamburger -->
+        <button
+          class="hamburger md:hidden z-50 relative"
+          id="hamburger"
+          aria-label="Menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <!-- Mobile menu -->
+      <div
+        class="mobile-menu fixed top-0 right-0 w-full h-screen bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 z-40"
+        id="mobileMenu"
+      >
+        <a
+          href="#services"
+          class="text-2xl font-heading italic text-primary mobile-link"
+          >Services</a
+        >
+        <a
+          href="#work"
+          class="text-2xl font-heading italic text-primary mobile-link"
+          >Work</a
+        >
+        <a
+          href="#pricing"
+          class="text-2xl font-heading italic text-primary mobile-link"
+          >Pricing</a
+        >
+        <a
+          href="#about"
+          class="text-2xl font-heading italic text-primary mobile-link"
+          >About</a
+        >
+        <a
+          href="#contact"
+          class="text-2xl font-heading italic text-primary mobile-link"
+          >Contact</a
+        >
+        <a href="#contact" class="btn-primary mt-4 mobile-link">Get a Quote</a>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <!-- HERO SECTION -->
+    <section
+      class="min-h-screen flex items-center relative overflow-hidden"
+      id="hero"
+    >
+      <!-- Mouse Glow -->
+      <div id="mouseGlow"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full pt-24 pb-16 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <!-- LEFT CONTENT -->
+          <div class="order-2 lg:order-1">
+            <div data-aos="fade-up">
+              <span
+                class="inline-block text-xs tracking-[0.25em] uppercase text-muted border border-border rounded-full px-5 py-2 mb-8"
+              >
+                Web Design • Marketing • AI Solutions
+              </span>
+            </div>
+
+            <h1
+              class="font-heading italic font-light text-primary leading-[1.05] tracking-tight text-5xl sm:text-6xl md:text-7xl lg:text-8xl"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              Building Digital<br />
+
+              <span class="hero-gradient"> Experiences </span>
+
+              <br />
+
+              That Convert.
+            </h1>
+
+            <p
+              class="text-muted text-lg md:text-xl max-w-xl mt-8 leading-relaxed font-light"
+              data-aos="fade-up"
+              data-aos-delay="200"
+            >
+              We design websites, launch brands, run marketing campaigns, and
+              build AI-powered systems that help businesses grow faster.
+            </p>
+
+            <div
+              class="flex flex-col sm:flex-row gap-4 mt-10"
+              data-aos="fade-up"
+              data-aos-delay="300"
+            >
+              <a href="#contact" class="btn-primary">
+                Get a Quote
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+
+              <a href="#work" class="btn-secondary"> View Our Work </a>
+            </div>
+
+            <!-- TRUST BAR -->
+            <div
+              class="flex flex-wrap items-center gap-4 sm:gap-8 mt-12 opacity-60"
+              data-aos="fade-up"
+              data-aos-delay="400"
+            >
+              <span class="text-xs tracking-widest">TRUSTED BY</span>
+              <span>Google</span>
+              <span>Stripe</span>
+              <span>Notion</span>
+              <span>Shopify</span>
+            </div>
+          </div>
+
+          <!-- RIGHT VISUAL -->
+          <div
+            class="relative hidden lg:flex justify-center order-1 lg:order-2"
+            data-aos="fade-left"
+            data-aos-delay="200"
+          >
+            <div class="hero-dashboard">
+              <!-- TOP CARD -->
+              <div class="glass-card p-6 floating-card">
+                <div class="flex justify-between items-center mb-5">
+                  <span class="text-sm text-muted">Revenue Growth</span>
+                  <span class="text-brand text-sm">+214%</span>
+                </div>
+
+                <div class="hero-chart">
+                  <div></div>
+                </div>
+              </div>
+
+              <!-- FLOATING STAT -->
+              <div class="hero-stat stat-one glass-card">
+                <h4>98%</h4>
+                <p>Client Satisfaction</p>
+              </div>
+
+              <!-- FLOATING STAT -->
+              <div class="hero-stat stat-two glass-card">
+                <h4>50+</h4>
+                <p>Projects</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative py-8 border-y border-border overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div class="text-center">
+            <div
+              class="text-3xl font-heading italic text-brand counter"
+              data-target="50"
+            >
+              0
+            </div>
+            <p class="text-muted text-sm mt-2">Projects Delivered</p>
+          </div>
+
+          <div class="text-center">
+            <div
+              class="text-3xl font-heading italic text-brand counter"
+              data-target="98"
+            >
+              0
+            </div>
+            <p class="text-muted text-sm mt-2">Client Satisfaction</p>
+          </div>
+
+          <div class="text-center">
+            <div
+              class="text-3xl font-heading italic text-brand counter"
+              data-target="24"
+            >
+              0
+            </div>
+            <p class="text-muted text-sm mt-2">Hour Response Time</p>
+          </div>
+
+          <div class="text-center">
+            <div
+              class="text-3xl font-heading italic text-brand counter"
+              data-target="3"
+            >
+              0
+            </div>
+            <p class="text-muted text-sm mt-2">Average Growth</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="section-pad relative" id="services">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <p
+            class="text-xs tracking-[0.25em] uppercase text-brand mb-4"
+            data-aos="fade-up"
+          >
+            Our Expertise
+          </p>
+          <h2
+            class="font-heading italic font-light text-4xl md:text-5xl lg:text-6xl text-primary"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            What We Do
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+          <!-- Service 1 -->
+          <div class="glass-card p-6 sm:p-8" data-aos="fade-up" data-aos-delay="0">
+            <div
+              class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center mb-6"
+            >
+              <i data-lucide="monitor" class="w-5 h-5 text-brand"></i>
+            </div>
+            <h3
+              class="font-heading italic font-light text-xl text-primary mb-3"
+            >
+              Web Design & Development
+            </h3>
+            <p class="text-muted text-sm leading-relaxed">
+              Beautiful, high-performance websites built to convert visitors
+              into customers with modern design and clean code.
+            </p>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="glass-card p-6 sm:p-8" data-aos="fade-up" data-aos-delay="100">
+            <div
+              class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center mb-6"
+            >
+              <i data-lucide="megaphone" class="w-5 h-5 text-brand"></i>
+            </div>
+            <h3
+              class="font-heading italic font-light text-xl text-primary mb-3"
+            >
+              Digital Marketing
+            </h3>
+            <p class="text-muted text-sm leading-relaxed">
+              Data-driven campaigns across SEO, social media, and paid ads that
+              drive measurable growth and real ROI.
+            </p>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="glass-card p-6 sm:p-8" data-aos="fade-up" data-aos-delay="200">
+            <div
+              class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center mb-6"
+            >
+              <i data-lucide="brain" class="w-5 h-5 text-brand"></i>
+            </div>
+            <h3
+              class="font-heading italic font-light text-xl text-primary mb-3"
+            >
+              AI Solutions
+            </h3>
+            <p class="text-muted text-sm leading-relaxed">
+              Custom AI automation, chatbots, and intelligent systems that
+              streamline operations and scale your business.
+            </p>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="glass-card p-6 sm:p-8" data-aos="fade-up" data-aos-delay="300">
+            <div
+              class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center mb-6"
+            >
+              <i data-lucide="palette" class="w-5 h-5 text-brand"></i>
+            </div>
+            <h3
+              class="font-heading italic font-light text-xl text-primary mb-3"
+            >
+              Branding & Strategy
+            </h3>
+            <p class="text-muted text-sm leading-relaxed">
+              Comprehensive brand identity systems and strategic positioning
+              that make your business unforgettable.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad relative">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-24">
+          <p class="text-brand uppercase tracking-[0.25em] text-xs mb-4">
+            Our Process
+          </p>
+
+          <h2 class="font-heading italic font-light text-4xl md:text-5xl lg:text-6xl text-primary">
+            How We Build Growth
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
+          <div class="process-step">
+            <span>01</span>
+            <h3>Discover</h3>
+            <p>We learn your business, audience, and goals.</p>
+          </div>
+
+          <div class="process-step">
+            <span>02</span>
+            <h3>Design</h3>
+            <p>Crafting experiences built to convert.</p>
+          </div>
+
+          <div class="process-step">
+            <span>03</span>
+            <h3>Develop</h3>
+            <p>Fast, scalable, and future-proof systems.</p>
+          </div>
+
+          <div class="process-step">
+            <span>04</span>
+            <h3>Grow</h3>
+            <p>Continuous optimization and scaling.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED WORK SECTION -->
+    <section class="section-pad relative" id="work">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <p
+            class="text-xs tracking-[0.25em] uppercase text-brand mb-4"
+            data-aos="fade-up"
+          >
+            Portfolio
+          </p>
+          <h2
+            class="font-heading italic font-light text-4xl md:text-5xl lg:text-6xl text-primary"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            Selected Work
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          <!-- Project 1 -->
+          <div
+            class="portfolio-card group cursor-pointer"
+            data-aos="fade-up"
+            data-aos-delay="0"
+          >
+            <div class="portfolio-overlay">
+              <div>
+                <h4>+240%</h4>
+                <p>Revenue Growth</p>
+              </div>
+
+              <div>
+                <h4>+180%</h4>
+                <p>Conversion Rate</p>
+              </div>
+            </div>
+            <div class="portfolio-img-wrap">
+              <img
+                src="https://picsum.photos/seed/bloomco/800/500.jpg"
+                alt="Bloom & Co."
+                class="w-full aspect-[8/5] object-cover"
+              />
+            </div>
+            <div class="mt-5 flex items-start justify-between">
+              <div>
+                <p class="text-xs tracking-wider uppercase text-brand mb-1">
+                  E-Commerce • Branding
+                </p>
+                <h3
+                  class="font-heading italic font-light text-2xl text-primary"
+                >
+                  Bloom & Co.
+                </h3>
+                <p class="text-muted text-sm mt-2">
+                  Increased online sales by 240% with a complete brand overhaul
+                  and redesign.
+                </p>
+              </div>
+              <div class="portfolio-arrow mt-2">
+                <i data-lucide="arrow-up-right" class="w-5 h-5 text-brand"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div
+            class="portfolio-card group cursor-pointer"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div class="portfolio-img-wrap">
+              <img
+                src="https://picsum.photos/seed/neuraldesk/800/500.jpg"
+                alt="NeuralDesk"
+                class="w-full aspect-[8/5] object-cover"
+              />
+            </div>
+            <div class="mt-5 flex items-start justify-between">
+              <div>
+                <p class="text-xs tracking-wider uppercase text-brand mb-1">
+                  SaaS • AI Integration
+                </p>
+                <h3
+                  class="font-heading italic font-light text-2xl text-primary"
+                >
+                  NeuralDesk
+                </h3>
+                <p class="text-muted text-sm mt-2">
+                  Built an AI-powered helpdesk platform reducing response time
+                  by 70%.
+                </p>
+              </div>
+              <div class="portfolio-arrow mt-2">
+                <i data-lucide="arrow-up-right" class="w-5 h-5 text-brand"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div
+            class="portfolio-card group cursor-pointer"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div class="portfolio-img-wrap">
+              <img
+                src="https://picsum.photos/seed/cravebox/800/500.jpg"
+                alt="Cravebox"
+                class="w-full aspect-[8/5] object-cover"
+              />
+            </div>
+            <div class="mt-5 flex items-start justify-between">
+              <div>
+                <p class="text-xs tracking-wider uppercase text-brand mb-1">
+                  Food & Beverage • Marketing
+                </p>
+                <h3
+                  class="font-heading italic font-light text-2xl text-primary"
+                >
+                  Cravebox
+                </h3>
+                <p class="text-muted text-sm mt-2">
+                  Scaled subscriber base from 2K to 50K through targeted digital
+                  campaigns.
+                </p>
+              </div>
+              <div class="portfolio-arrow mt-2">
+                <i data-lucide="arrow-up-right" class="w-5 h-5 text-brand"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4 -->
+          <div
+            class="portfolio-card group cursor-pointer"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <div class="portfolio-img-wrap">
+              <img
+                src="https://picsum.photos/seed/supportbridge/800/500.jpg"
+                alt="SupportBridge"
+                class="w-full aspect-[8/5] object-cover"
+              />
+            </div>
+            <div class="mt-5 flex items-start justify-between">
+              <div>
+                <p class="text-xs tracking-wider uppercase text-brand mb-1">
+                  Tech • Web Application
+                </p>
+                <h3
+                  class="font-heading italic font-light text-2xl text-primary"
+                >
+                  SupportBridge
+                </h3>
+                <p class="text-muted text-sm mt-2">
+                  Designed and developed a customer support platform serving
+                  10K+ daily users.
+                </p>
+              </div>
+              <div class="portfolio-arrow mt-2">
+                <i data-lucide="arrow-up-right" class="w-5 h-5 text-brand"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE WEBLIO -->
+    <section class="section-pad relative" id="about">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+          <div>
+            <p
+              class="text-xs tracking-[0.25em] uppercase text-brand mb-4"
+              data-aos="fade-up"
+            >
+              Why Weblio
+            </p>
+            <h2
+              class="font-heading italic font-light text-4xl md:text-5xl lg:text-6xl text-primary leading-tight"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              Affordable Doesn't Mean Ordinary.
+            </h2>
+          </div>
+
+          <div class="space-y-10">
+            <!-- Advantage 1 -->
+            <div class="flex gap-6" data-aos="fade-up" data-aos-delay="0">
+              <span
+                class="text-brand font-heading italic text-3xl font-light shrink-0"
+                >01</span
+              >
+              <div>
+                <h4 class="text-primary text-lg font-medium mb-2">
+                  Founder-Led Team
+                </h4>
+                <p class="text-muted text-sm leading-relaxed">
+                  Every project is personally overseen by senior leadership,
+                  ensuring quality and attention to detail at every step.
+                </p>
+              </div>
+            </div>
+
+            <!-- Advantage 2 -->
+            <div class="flex gap-6" data-aos="fade-up" data-aos-delay="100">
+              <span
+                class="text-brand font-heading italic text-3xl font-light shrink-0"
+                >02</span
+              >
+              <div>
+                <h4 class="text-primary text-lg font-medium mb-2">
+                  Conversion-Focused Design
+                </h4>
+                <p class="text-muted text-sm leading-relaxed">
+                  We don't just make things look pretty — every design decision
+                  is rooted in strategy to drive real business results.
+                </p>
+              </div>
+            </div>
+
+            <!-- Advantage 3 -->
+            <div class="flex gap-6" data-aos="fade-up" data-aos-delay="200">
+              <span
+                class="text-brand font-heading italic text-3xl font-light shrink-0"
+                >03</span
+              >
+              <div>
+                <h4 class="text-primary text-lg font-medium mb-2">
+                  Full-Service Capability
+                </h4>
+                <p class="text-muted text-sm leading-relaxed">
+                  From design and development to marketing and AI — one team
+                  handles your entire digital ecosystem.
+                </p>
+              </div>
+            </div>
+
+            <!-- Advantage 4 -->
+            <div class="flex gap-6" data-aos="fade-up" data-aos-delay="300">
+              <span
+                class="text-brand font-heading italic text-3xl font-light shrink-0"
+                >04</span
+              >
+              <div>
+                <h4 class="text-primary text-lg font-medium mb-2">
+                  Transparent Pricing
+                </h4>
+                <p class="text-muted text-sm leading-relaxed">
+                  No hidden fees, no surprise invoices. Clear scopes and honest
+                  timelines from day one.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section class="section-pad relative" id="pricing">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <p
+            class="text-xs tracking-[0.25em] uppercase text-brand mb-4"
+            data-aos="fade-up"
+          >
+            Pricing
+          </p>
+          <h2
+            class="font-heading italic font-light text-4xl md:text-5xl lg:text-6xl text-primary"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            Simple Pricing
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <!-- Starter -->
+          <div
+            class="glass-card p-6 sm:p-8 flex flex-col"
+            data-aos="fade-up"
+            data-aos-delay="0"
+          >
+            <p class="text-xs tracking-wider uppercase text-muted mb-2">
+              Starter
+            </p>
+            <div class="flex items-end gap-1 mb-6">
+              <span class="font-heading italic font-light text-5xl text-primary"
+                >$499</span
+              >
+            </div>
+            <ul class="space-y-4 mb-8 flex-1">
+              <li class="flex items-center gap-3 text-sm text-muted">
+                <i data-lucide="check" class="w-4 h-4 text-brand shrink-0"></i
+                >Landing Page
+              </li>
+              <li class="flex items-center gap-3 text-sm text-muted">
+                <i data-lucide="check" class="w-4 h-4 text-brand shrink-0"></i
+                >Mobile Responsive
+              </li>
+              <li class="flex items-center gap-3 text-sm text-muted">
+                <i data-lucide="check" class="w-4 h-4 text-brand shrink-0"></i
+                >Basic SEO
+              </li>
+              <li class="flex items-center gap-3 text-sm text-muted">
+                <i data-lucide="check" class="w-4 h-4 text-brand shrink-0"></i
+                >Contact Form
+              </li>
+            </ul>
+            <a
+              href="#contact"
+              class="btn-secondary w-full justify-center text-sm"
+              style="padding: 12px 24px"
+              >Get Started</a
+            >
+          </div>
+
+          <!-- Growth (Highlighted) -->
+          <div
+            class="glass-card pricing-highlight p-6 sm:p-8 flex flex-col relative"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+              <span
+                class="bg-brand text-white text-xs font-medium px-4 py-1 rounded-full"
+                >Most Popular</span
+              >
+            </div>
+            <p class="text-xs tracking-wider uppercase text-brand mb-2">
+              Growth
+            </p>
+            <div class="flex items-end gap-1 mb-6">
+              <span class="font-heading italic font-light text-5xl text-primary"
+                >$999</span
+              >
+            </div>
+            <ul class="space-y-4 mb-8 flex-1">
+              <li class="flex items-center gap-3 text-sm text-muted">
+                <i data-lucide="check" class="w-4 h-4 text-brand shrink-0"></i
+                >Multi-page Website
+              </li>
+              <li class="flex items-center gap-3 text-sm text-muted">
+                <i data-lucide="check" class="w-4 h-4 text-brand shrink-0"></i
+                >SEO Setup
+              </li>
+              <li class="flex items-center gap-3 text-sm text-muted">
+                <i data-lucide="check" class="w-4 h-4 text-brand shrink-0"></i
+                >Analytics
+              </li>
+              <li class="flex items-center gap-3 text-sm text-muted">
+                <i data-lucide="check" class="w-4 h-4 text-brand shrink-0"></i
+                >Performance Optimization
+              </li>
+            </ul>
+            <a
+              href="#contact"
+              class="btn-primary w-full justify-center text-sm"
+              style="padding: 12px 24px"
+              >Get Started</a
+            >
+          </div>
+
+          <!-- Premium -->
+          <div
+            class="glass-card p-6 sm:p-8 flex flex-col"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <p class="text-xs tracking-wider uppercase text-muted mb-2">
+              Premium
+            </p>
+            <div class="flex items-end gap-1 mb-6">
+              <span class="font-heading italic font-light text-5xl text-primary"
+                >$1999</span
+              >
+            </div>
+            <ul class="space-y-4 mb-8 flex-1">
+              <li class="flex items-center gap-3 text-sm text-muted">
+                <i data-lucide="check" class="w-4 h-4 text-brand shrink-0"></i
+                >Custom Design
+              </li>
+              <li class="flex items-center gap-3 text-sm text-muted">
+                <i data-lucide="check" class="w-4 h-4 text-brand shrink-0"></i
+                >Full Development
+              </li>
+              <li class="flex items-center gap-3 text-sm text-muted">
+                <i data-lucide="check" class="w-4 h-4 text-brand shrink-0"></i
+                >Marketing Strategy
+              </li>
+              <li class="flex items-center gap-3 text-sm text-muted">
+                <i data-lucide="check" class="w-4 h-4 text-brand shrink-0"></i
+                >AI Automation Consultation
+              </li>
+            </ul>
+            <a
+              href="#contact"
+              class="btn-secondary w-full justify-center text-sm"
+              style="padding: 12px 24px"
+              >Get Started</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="section-pad relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 lg:gap-12">
+          <div class="text-center" data-aos="fade-up" data-aos-delay="0">
+            <p
+              class="font-heading italic font-light text-5xl md:text-6xl text-brand"
+            >
+              50+
+            </p>
+            <p class="text-muted text-sm mt-3 tracking-wide">
+              Projects Delivered
+            </p>
+          </div>
+          <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+            <p
+              class="font-heading italic font-light text-5xl md:text-6xl text-brand"
+            >
+              3x
+            </p>
+            <p class="text-muted text-sm mt-3 tracking-wide">
+              Average Revenue Growth
+            </p>
+          </div>
+          <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+            <p
+              class="font-heading italic font-light text-5xl md:text-6xl text-brand"
+            >
+              98%
+            </p>
+            <p class="text-muted text-sm mt-3 tracking-wide">
+              Client Satisfaction
+            </p>
+          </div>
+          <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+            <p
+              class="font-heading italic font-light text-5xl md:text-6xl text-brand"
+            >
+              24h
+            </p>
+            <p class="text-muted text-sm mt-3 tracking-wide">Response Time</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials" class="section-pad relative">
+      <div class="testimonial-wrapper px-6">
+        <div class="testimonial-slide active">
+          <div class="stars">★★★★★</div>
+
+          <p class="testimonial-quote">
+            Weblio completely transformed our website and increased conversions
+            within weeks.
+          </p>
+
+          <div class="testimonial-author">John Smith</div>
+
+          <div class="testimonial-role">Founder, Tech Company</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section-pad relative overflow-hidden" id="contact">
+      <div class="contact-watermark">CONTACT</div>
+      <div class="contact-glow"></div>
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+          <p class="text-xs tracking-[0.25em] uppercase text-brand mb-4" data-aos="fade-up">
+            Get In Touch
+          </p>
+          <h2 class="font-heading italic font-light text-4xl md:text-5xl lg:text-6xl text-primary" data-aos="fade-up" data-aos-delay="100">
+            Let's Build Something<br class="hidden sm:block" /> Extraordinary
+          </h2>
+          <p class="text-muted mt-4 max-w-lg mx-auto" data-aos="fade-up" data-aos-delay="200">
+            Tell us about your project. We'll get back to you within 24 hours with a free consultation.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-5 gap-10 items-start">
+          <!-- Left: Contact Info -->
+          <div class="lg:col-span-2 space-y-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="glass-card p-6 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-brand/10 flex items-center justify-center shrink-0">
+                <i data-lucide="mail" class="w-5 h-5 text-brand"></i>
+              </div>
+              <div>
+                <p class="text-primary font-medium text-sm mb-1">Email Us</p>
+                <p class="text-muted text-sm">hello@weblio.com</p>
+              </div>
+            </div>
+
+            <div class="glass-card p-6 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-brand/10 flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-5 h-5 text-brand"></i>
+              </div>
+              <div>
+                <p class="text-primary font-medium text-sm mb-1">Response Time</p>
+                <p class="text-muted text-sm">Within 24 Hours</p>
+              </div>
+            </div>
+
+            <div class="glass-card p-6 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-brand/10 flex items-center justify-center shrink-0">
+                <i data-lucide="globe" class="w-5 h-5 text-brand"></i>
+              </div>
+              <div>
+                <p class="text-primary font-medium text-sm mb-1">Based In</p>
+                <p class="text-muted text-sm">Working Worldwide</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 mt-4">
+              <a href="#" class="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:border-brand hover:bg-brand/10 transition-all" aria-label="LinkedIn">
+                <i data-lucide="linkedin" class="w-4 h-4 text-muted"></i>
+              </a>
+              <a href="#" class="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:border-brand hover:bg-brand/10 transition-all" aria-label="Instagram">
+                <i data-lucide="instagram" class="w-4 h-4 text-muted"></i>
+              </a>
+              <a href="#" class="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:border-brand hover:bg-brand/10 transition-all" aria-label="X">
+                <i data-lucide="twitter" class="w-4 h-4 text-muted"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Form -->
+          <div class="lg:col-span-3" data-aos="fade-up" data-aos-delay="300">
+            <form class="glass-card p-6 sm:p-8">
+              <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                <input
+                  type="text"
+                  placeholder="Your Name"
+                  class="w-full bg-transparent border border-border rounded-xl p-4 text-sm text-primary placeholder-muted focus:outline-none focus:border-brand/50 focus:ring-1 focus:ring-brand/20 transition-all"
+                />
+                <input
+                  type="email"
+                  placeholder="Email Address"
+                  class="w-full bg-transparent border border-border rounded-xl p-4 text-sm text-primary placeholder-muted focus:outline-none focus:border-brand/50 focus:ring-1 focus:ring-brand/20 transition-all"
+                />
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                <input
+                  type="tel"
+                  placeholder="Phone Number (optional)"
+                  class="w-full bg-transparent border border-border rounded-xl p-4 text-sm text-primary placeholder-muted focus:outline-none focus:border-brand/50 focus:ring-1 focus:ring-brand/20 transition-all"
+                />
+                <select class="w-full bg-transparent border border-border rounded-xl p-4 text-sm text-muted focus:outline-none focus:border-brand/50 focus:ring-1 focus:ring-brand/20 transition-all appearance-none cursor-pointer">
+                  <option value="" disabled selected>Select a Service</option>
+                  <option value="web-design">Web Design & Development</option>
+                  <option value="marketing">Digital Marketing</option>
+                  <option value="ai">AI Solutions</option>
+                  <option value="branding">Branding & Strategy</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="mb-4">
+                <select class="w-full bg-transparent border border-border rounded-xl p-4 text-sm text-muted focus:outline-none focus:border-brand/50 focus:ring-1 focus:ring-brand/20 transition-all appearance-none cursor-pointer">
+                  <option value="" disabled selected>Estimated Budget</option>
+                  <option value="500-1k">$500 - $1,000</option>
+                  <option value="1k-3k">$1,000 - $3,000</option>
+                  <option value="3k-5k">$3,000 - $5,000</option>
+                  <option value="5k+">$5,000+</option>
+                </select>
+              </div>
+              <textarea
+                rows="4"
+                placeholder="Tell us about your project..."
+                class="w-full bg-transparent border border-border rounded-xl p-4 mb-6 text-sm text-primary placeholder-muted focus:outline-none focus:border-brand/50 focus:ring-1 focus:ring-brand/20 transition-all resize-none"
+              ></textarea>
+              <button type="submit" class="btn-primary w-full justify-center">
+                Send Inquiry
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-wordmark">WEBLIO</div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-border relative">
+      <div class="max-w-7xl mx-auto px-6 py-16">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 md:gap-12 mb-12">
+          <!-- Left -->
+          <div>
+            <p class="font-heading italic font-light text-3xl text-white mb-4">
+              WEBLIO
+            </p>
+            <p class="text-muted text-sm leading-relaxed max-w-xs">
+              Building Digital Experiences That Convert.
+            </p>
+          </div>
+
+          <!-- Center -->
+          <div>
+            <p class="text-xs tracking-wider uppercase text-muted mb-5">
+              Navigation
+            </p>
+            <div class="space-y-3">
+              <a
+                href="#services"
+                class="block text-sm text-muted hover:text-primary transition-colors"
+                >Services</a
+              >
+              <a
+                href="#work"
+                class="block text-sm text-muted hover:text-primary transition-colors"
+                >Work</a
+              >
+              <a
+                href="#pricing"
+                class="block text-sm text-muted hover:text-primary transition-colors"
+                >Pricing</a
+              >
+              <a
+                href="#about"
+                class="block text-sm text-muted hover:text-primary transition-colors"
+                >About</a
+              >
+              <a
+                href="#contact"
+                class="block text-sm text-muted hover:text-primary transition-colors"
+                >Contact</a
+              >
+            </div>
+          </div>
+
+          <!-- Right -->
+          <div>
+            <p class="text-xs tracking-wider uppercase text-muted mb-5">
+              Services
+            </p>
+            <div class="space-y-3">
+              <p class="text-sm text-muted">Web Design & Development</p>
+              <p class="text-sm text-muted">Digital Marketing</p>
+              <p class="text-sm text-muted">AI Solutions</p>
+              <p class="text-sm text-muted">Branding & Strategy</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom bar -->
+        <div
+          class="border-t border-border pt-8 flex flex-col md:flex-row items-center justify-between gap-4"
+        >
+          <div class="flex flex-wrap items-center gap-4 md:gap-6 text-xs text-muted">
+            <span>© 2026 Weblio Agency</span>
+            <a href="#" class="hover:text-primary transition-colors"
+              >Privacy Policy</a
+            >
+            <a href="#" class="hover:text-primary transition-colors"
+              >Terms of Service</a
+            >
+          </div>
+          <div class="flex items-center gap-4">
+            <a
+              href="#"
+              class="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:border-brand hover:bg-brand/10 transition-all"
+              aria-label="LinkedIn"
+            >
+              <i data-lucide="linkedin" class="w-4 h-4 text-muted"></i>
+            </a>
+            <a
+              href="#"
+              class="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:border-brand hover:bg-brand/10 transition-all"
+              aria-label="Instagram"
+            >
+              <i data-lucide="instagram" class="w-4 h-4 text-muted"></i>
+            </a>
+            <a
+              href="#"
+              class="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:border-brand hover:bg-brand/10 transition-all"
+              aria-label="X"
+            >
+              <i data-lucide="twitter" class="w-4 h-4 text-muted"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+      // Initialize AOS
+      AOS.init({
+        duration: 900,
+        easing: "ease-out-cubic",
+        once: true,
+        offset: 60,
+      });
+
+      // Initialize Lucide icons
+      lucide.createIcons();
+
+      // Navbar scroll effect
+      const navbar = document.getElementById("navbar");
+      let lastScroll = 0;
+
+      window.addEventListener("scroll", () => {
+        const currentScroll = window.scrollY;
+        if (currentScroll > 50) {
+          navbar.classList.add("nav-blur");
+        } else {
+          navbar.classList.remove("nav-blur");
+        }
+        lastScroll = currentScroll;
+      });
+
+      // Mobile menu toggle
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("active");
+        mobileMenu.classList.toggle("open");
+        document.body.style.overflow = mobileMenu.classList.contains("open")
+          ? "hidden"
+          : "";
+      });
+
+      // Close mobile menu on link click
+      document.querySelectorAll(".mobile-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          hamburger.classList.remove("active");
+          mobileMenu.classList.remove("open");
+          document.body.style.overflow = "";
+        });
+      });
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      /* Mouse Glow */
+
+      const glow = document.getElementById("mouseGlow");
+
+      document.addEventListener("mousemove", (e) => {
+        glow.style.left = e.clientX + "px";
+        glow.style.top = e.clientY + "px";
+      });
+
+      const counters = document.querySelectorAll(".counter");
+
+      counters.forEach((counter) => {
+        let start = 0;
+
+        const end = Number(counter.dataset.target);
+
+        const update = () => {
+          start += end / 60;
+
+          if (start < end) {
+            counter.innerText = Math.floor(start);
+
+            requestAnimationFrame(update);
+          } else {
+            counter.innerText = end;
+          }
+        };
+
+        update();
+      });
+    </script>
+  </body>
+</html>
